@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EpicRewards — DEMO / Simulation (No real rewards)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>EpicRewards <span class="badge">DEMO</span></h1>
+      <p class="subtitle">Simulation only — No real rewards. Complete tasks via offers at your own discretion.</p>
+    </div>
+    <div class="visitors">Online: <span id="visitorCount">0</span></div>
+  </header>
+
+  <main class="container">
+    <section class="grid" id="gamesGrid" aria-label="Games grid">
+      <!-- Games will be injected by script -->
+    </section>
+
+    <div id="flowModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-content">
+        <button class="close" id="closeModal">&times;</button>
+        <h2 id="modalTitle">Get Free Reward — Demo</h2>
+        <p class="notice">This is a demo/simulation. No real rewards are delivered.</p>
+
+        <form id="rewardForm">
+          <label>
+            Enter your Username / ID
+            <input type="text" id="username" required placeholder="e.g. Player123">
+          </label>
+          <label>
+            Select device
+            <select id="device">
+              <option>PC</option>
+              <option>Android</option>
+              <option>iOS</option>
+            </select>
+          </label>
+          <div id="amountStep" class="amounts">
+            <p>How much do you want?</p>
+            <div class="amounts-grid" id="amountsGrid"></div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="nextBtn">Next Step</button>
+          </div>
+        </form>
+
+        <div id="loadingScreen" class="hidden">
+          <h3>Processing...</h3>
+          <div class="progressBar">
+            <div class="progress" id="progressBar" style="width:0%"></div>
+          </div>
+          <ol class="steps">
+            <li id="step1">Your account is okay</li>
+            <li id="step2">Your device is selected</li>
+            <li id="step3">Rewards are being prepared</li>
+          </ol>
+          <p class="final-note">When loading completes, click the button to continue to offers.</p>
+          <div class="actions">
+            <a id="offersBtn" class="offersBtn" href="#" target="_blank" rel="noopener">Continue to Offers</a>
+          </div>
+        </div>
+
+        <div id="completeScreen" class="hidden">
+          <h3>Almost there</h3>
+          <p>Please complete the tasks via the offer links to finish the process.</p>
+          <a id="finalOfferBtn" class="offersBtn" href="#" target="_blank" rel="noopener">Go to Offers</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="popups" aria-hidden="true"></div>
+  </main>
+
+  <footer class="footer">
+    <small>Demo / Simulation — For development and presentation only.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
